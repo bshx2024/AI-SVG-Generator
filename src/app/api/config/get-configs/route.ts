@@ -6,8 +6,8 @@ export async function POST(req: Request) {
     const configs = await getPublicConfigs();
 
     return respData(configs);
-  } catch (e: any) {
-    console.log('get configs failed', e);
-    return respErr(e.message);
+  } catch (e: unknown) {
+    console.error('get configs failed', e);
+    return respErr('get configs failed');
   }
 }
