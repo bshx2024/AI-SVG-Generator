@@ -135,20 +135,19 @@ export async function getAllConfigs(): Promise<Configs> {
 }
 
 export async function getPublicConfigs(): Promise<Configs> {
-  let allConfigs = await getAllConfigs();
+  const allConfigs = await getAllConfigs();
 
   const publicConfigs: Record<string, string> = {};
 
-  // get public configs
-  for (const key in allConfigs) {
-    if (publicSettingNames.includes(key)) {
+  // Strictly project only explicitly allowlisted public setting keys.
+  for (const key of publicSettingNames) {
+    if (
+      Object.prototype.hasOwnProperty.call(allConfigs, key) &&
+      allConfigs[key] !== undefined
+    ) {
       publicConfigs[key] = String(allConfigs[key]);
     }
   }
 
-  const configs = {
-    ...publicConfigs,
-  };
-
-  return configs;
+  return publicConfigs;
 }

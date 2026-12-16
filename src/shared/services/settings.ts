@@ -939,7 +939,7 @@ export async function getSettings() {
 // reach the browser via `getPublicConfigs()`. Only add keys that are safe to
 // expose publicly (feature flags, public client IDs). NEVER add API keys,
 // client secrets, signing secrets, or any credential here.
-export const publicSettingNames = [
+export const publicSettingNames: readonly string[] = Object.freeze([
   'email_auth_enabled',
   'email_verification_enabled',
   'google_auth_enabled',
@@ -955,7 +955,7 @@ export const publicSettingNames = [
   'promotekit_enabled',
   'crisp_enabled',
   'tawk_enabled',
-];
+]);
 
 export async function getAllSettingNames() {
   const settings = await getSettings();
